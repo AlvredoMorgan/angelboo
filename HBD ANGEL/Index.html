@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Lovely Angel 💙</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --dora-blue: #0096D6;
+      --dora-dark-blue: #0077B6;
+      --dora-red: #E60012;
+      --dora-yellow: #FFD600;
+      --dora-bg: #EBF8FF;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--dora-bg);
+      color: #1E293B;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-dora {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E0F2FE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--dora-blue);
+      border-radius: 999px;
+    }
+
+    .bg-dora-pattern {
+      background-color: #EBF8FF;
+      background-image: radial-gradient(#BAE6FD 2px, transparent 2px);
+      background-size: 28px 28px;
+    }
+
+    .dora-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 3px solid #BAE6FD;
+      box-shadow: 0 15px 35px -5px rgba(0, 150, 214, 0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dora-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px -8px rgba(0, 150, 214, 0.28);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(15deg); }
+      40% { transform: rotate(-15deg); }
+      60% { transform: rotate(10deg); }
+      80% { transform: rotate(-10deg); }
+    }
+    .bell-ring:hover {
+      animation: bellRing 0.6s ease-in-out;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 12px 12px 36px 12px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 119, 182, 0.18);
+      border: 2px solid #E0F2FE;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-8px) scale(1.02) rotate(-1deg);
+      box-shadow: 0 20px 38px rgba(0, 119, 182, 0.26);
+    }
+
+    /* Gaya Tombol Saat Terkunci Countdown */
+    .btn-locked {
+      opacity: 0.45;
+      cursor: not-allowed !important;
+      pointer-events: none;
+      filter: grayscale(60%);
+    }
+  </style>
+</head>
+<body class="bg-dora-pattern selection:bg-sky-500 selection:text-white">
+
+  <!-- AUDIO PLAYER: Monokrom - Tulus -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="monokrom.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Music Control -->
+  <button id="musicToggle" class="hidden fixed bottom-6 right-6 z-40 items-center gap-2 bg-white/95 backdrop-blur-md border-2 border-sky-400 text-sky-700 px-4 py-2.5 rounded-full shadow-lg hover:scale-105 transition cursor-pointer">
+    <span id="musicIcon" class="text-lg">🎵</span>
+    <span class="text-xs font-bold tracking-wide">Monokrom - Tulus</span>
+  </button>
+
+  <!-- STAGE 1: POPUP COUNTDOWN + PAKSA PILIH "IYA" -->
+  <div id="introModal" class="fixed inset-0 z-50 flex items-center justify-center bg-sky-900/65 backdrop-blur-md p-4">
+    <div id="modalBox" class="relative w-full max-w-md bg-white rounded-3xl p-7 sm:p-8 text-center border-4 border-[#0096D6] shadow-2xl">
+      
+      <!-- Ilustrasi Wajah Doraemon SVG -->
+      <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto -mt-20 mb-3 animate-float drop-shadow-lg">
+        <svg viewBox="0 0 200 200" class="w-full h-full">
+          <circle cx="100" cy="100" r="85" fill="#0096D6" stroke="#1E293B" stroke-width="4"/>
+          <ellipse cx="100" cy="112" rx="70" ry="64" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <ellipse cx="82" cy="64" rx="17" ry="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <ellipse cx="118" cy="64" rx="17" ry="22" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <circle cx="87" cy="66" r="5.5" fill="#1E293B"/>
+          <circle cx="89" cy="64" r="2" fill="#FFFFFF"/>
+          <circle cx="113" cy="66" r="5.5" fill="#1E293B"/>
+          <circle cx="115" cy="64" r="2" fill="#FFFFFF"/>
+          <circle cx="100" cy="86" r="10" fill="#E60012" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="97" cy="83" r="3" fill="#FFFFFF"/>
+          <line x1="100" y1="96" x2="100" y2="142" stroke="#1E293B" stroke-width="3.5"/>
+          <path d="M 55 122 Q 100 162 145 122" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="38" y1="96" x2="72" y2="103" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="34" y1="112" x2="70" y2="112" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="38" y1="128" x2="72" y2="121" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="162" y1="96" x2="128" y2="103" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="166" y1="112" x2="130" y2="112" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="162" y1="128" x2="128" y2="121" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 42 162 Q 100 178 158 162" fill="none" stroke="#E60012" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="100" cy="172" r="12" fill="#FFD600" stroke="#1E293B" stroke-width="3"/>
+          <line x1="90" y1="170" x2="110" y2="170" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="100" cy="175" r="2.5" fill="#1E293B"/>
+        </svg>
+      </div>
+
+      <span id="statusBadge" class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+        ⏳ Mesin Waktu Masih Terkunci
+      </span>
+
+      <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-1.5">
+        Kejutan Untuk <span class="text-[#0096D6]">My Lovely Angel</span> 💙
+      </h2>
+
+      <p id="teaseText" class="text-slate-500 text-xs sm:text-sm mb-4 min-h-[20px]">
+        Sabar ya, pintu ke mana saja baru bisa dibuka tepat 12 Desember 2026!
+      </p>
+
+      <!-- REALTIME COUNTDOWN BOX -->
+      <div id="countdownBox" class="grid grid-cols-4 gap-2 sm:gap-3 bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 mb-5">
+        <div class="bg-white rounded-xl py-2 px-1 shadow-sm border border-sky-100">
+          <div id="cdDays" class="font-dora text-xl sm:text-2xl font-bold text-[#0096D6]">00</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Hari</div>
+        </div>
+        <div class="bg-white rounded-xl py-2 px-1 shadow-sm border border-sky-100">
+          <div id="cdHours" class="font-dora text-xl sm:text-2xl font-bold text-[#0096D6]">00</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Jam</div>
+        </div>
+        <div class="bg-white rounded-xl py-2 px-1 shadow-sm border border-sky-100">
+          <div id="cdMinutes" class="font-dora text-xl sm:text-2xl font-bold text-[#0096D6]">00</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Menit</div>
+        </div>
+        <div class="bg-white rounded-xl py-2 px-1 shadow-sm border border-sky-100">
+          <div id="cdSeconds" class="font-dora text-xl sm:text-2xl font-bold text-[#E60012]">00</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Detik</div>
+        </div>
+      </div>
+
+      <!-- Area Tombol Interaktif (Terkunci sebelum 12 Des 2026) -->
+      <div class="relative flex items-center justify-center gap-4 h-16">
+        <button id="yesBtn" type="button" disabled class="btn-locked z-10 bg-[#0096D6] hover:bg-[#0077B6] text-white font-dora font-bold text-base sm:text-lg px-7 py-3 rounded-2xl shadow-lg shadow-sky-300 transition-transform active:scale-95">
+          🔒 TERKUNCI
+        </button>
+
+        <button id="noBtn" type="button" disabled class="btn-locked bg-rose-500 text-white font-dora font-bold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-md transition-all duration-150">
+          TIDAKKKKK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2: MENU UTAMA -->
+  <main id="mainContent" class="hidden opacity-0">
+
+    <!-- STEP 1: HERO HAPPY BIRTHDAY -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-20 relative overflow-hidden">
+      <div class="hero-badge inline-flex items-center gap-2 bg-white border-2 border-sky-300 px-4 py-1.5 rounded-full shadow-sm mb-6">
+        <span class="w-3 h-3 rounded-full bg-[#FFD600] inline-block animate-ping"></span>
+        <span class="text-xs font-bold text-[#0096D6] uppercase tracking-wider">12 Desember 2026 • Kantong Ajaib</span>
+      </div>
+
+      <div class="hero-doraemon w-44 h-44 md:w-52 md:h-52 mb-6 animate-float">
+        <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-xl">
+          <rect x="106" y="12" width="8" height="22" rx="3" fill="#FFD600" stroke="#1E293B" stroke-width="3"/>
+          <ellipse cx="110" cy="12" rx="36" ry="5" fill="#FFD600" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="110" cy="115" r="82" fill="#0096D6" stroke="#1E293B" stroke-width="4"/>
+          <ellipse cx="110" cy="126" rx="68" ry="60" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+          <path d="M 76 88 Q 90 70 102 88" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M 118 88 Q 130 70 144 88" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="110" cy="102" r="10" fill="#E60012" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="107" cy="99" r="3" fill="#FFFFFF"/>
+          <line x1="110" y1="112" x2="110" y2="132" stroke="#1E293B" stroke-width="3.5"/>
+          <path d="M 68 132 Q 110 182 152 132 Z" fill="#E60012" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M 85 153 Q 110 142 135 153 Q 110 172 85 153 Z" fill="#FF758F"/>
+          <line x1="48" y1="110" x2="82" y2="116" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="44" y1="125" x2="80" y2="125" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="172" y1="110" x2="138" y2="116" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <line x1="176" y1="125" x2="140" y2="125" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 52 176 Q 110 192 168 176" fill="none" stroke="#E60012" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="110" cy="186" r="12" fill="#FFD600" stroke="#1E293B" stroke-width="3"/>
+          <circle cx="110" cy="189" r="2.5" fill="#1E293B"/>
+        </svg>
+      </div>
+
+      <h1 class="hero-title text-4xl sm:text-6xl md:text-7xl font-bold text-slate-800 leading-tight max-w-3xl">
+        Happy Birthday, <br />
+        <span class="text-[#0096D6] drop-shadow-sm">My Lovely Angel!</span> 🎂
+      </h1>
+
+      <p class="hero-subtitle mt-5 text-base md:text-lg text-slate-600 max-w-xl leading-relaxed">
+        Hari ini seluruh pintu ke mana saja cuma mengarah ke satu tujuan: merayakan kehadiran orang paling berharga di dunia.
+      </p>
+
+      <div class="hero-scroll mt-12 flex flex-col items-center gap-2 text-[#0096D6]">
+        <span class="text-xs font-bold uppercase tracking-widest">Scroll pelan-pelan ke bawah</span>
+        <div class="w-6 h-10 border-2 border-[#0096D6] rounded-full flex justify-center p-1">
+          <div class="w-1.5 h-2.5 bg-[#0096D6] rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: UCAPAN HANGAT -->
+    <section class="py-20 px-6 max-w-4xl mx-auto">
+      <div class="section-header text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#E60012] bg-red-50 px-3 py-1 rounded-full border border-red-200">
+          Tahap 01 • Surat Dari Kantong Ajaib
+        </span>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-3">
+          Buat Kamu Anak Kicik Yang Tambah Tuaaaa
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="motion-card dora-card rounded-3xl p-7 cursor-pointer">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#0096D6] flex items-center justify-center text-2xl mb-4 bell-ring">
+            🚪
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">Pintu Ke Mana Saja</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Kalau aku punya alat ajaib Doraemon, hal pertama yang aku lakukan adalah membuka pintu langsung ke depanmu, ngasih pelukan paling hangat, dan bilang terima kasih sudah lahir ke dunia ini.
+          </p>
+        </div>
+
+        <div class="motion-card dora-card rounded-3xl p-7 cursor-pointer">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-500 flex items-center justify-center text-2xl mb-4 bell-ring">
+            🥞
+          </div>
+          <h3 class="text-xl font-bold text-slate-800 mb-2">Semanis Dorayaki</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Sama seperti Doraemon yang nggak pernah bosan sama dorayaki, aku juga nggak akan pernah bosan bersyukur punya kamu. Terima kasih sudah selalu sabar, ceria, dan bawa warna di setiap hari.
+          </p>
+        </div>
+      </div>
+
+      <div class="motion-card dora-card rounded-3xl p-8 md:p-10 mt-6 relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 text-8xl opacity-10 select-none">💙</div>
+        <p class="text-slate-700 text-base md:text-lg leading-relaxed italic">
+          "Selamat ulang tahun, <strong class="text-[#0096D6]">My Lovely Angel</strong>. Di setiap putaran waktu—seperti lagu Monokrom yang mengalun—semua kenangan bersamamu adalah warna paling indah yang nggak akan pernah pudar. Tetaplah tumbuh menjadi versi dirimu yang paling bahagia. Maaf yakk Aku cuma bicaa kasihh kamuu iniiiii aja, Tapi Doa baik ku selalu menyertai kamuuu"
+        </p>
+      </div>
+    </section>
+
+    <!-- STEP 3: FOTO MEMORY GALLERY -->
+    <section class="py-20 px-6 max-w-5xl mx-auto">
+      <div class="section-header text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0096D6] bg-sky-100 px-3 py-1 rounded-full border border-sky-200">
+          Tahap 02 • Mesin Waktu Kenangan
+        </span>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-3">
+          Kamu Inget ga Foto-foto Iniii??
+        </h2>
+        <p class="text-slate-500 text-sm mt-2">
+          Setiap detik yang terlewati selalu layak disimpan di dalam kapsul waktu.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="motion-card polaroid cursor-pointer">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-sky-100 mb-4">
+            <img src="HOROR.png" alt="Kenangan bermain game horor" width="304" height="502" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <h4 class="font-dora font-bold text-lg text-slate-800">Inii pas main game hororr</h4>
+          <p class="text-xs text-slate-500 mt-1">Kamu lucu buanget kalau lagi takut, HAHAHA.</p>
+        </div>
+
+        <div class="motion-card polaroid cursor-pointer sm:translate-y-4">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-sky-100 mb-4">
+            <img src="Muncak.png" alt="Kenangan saat muncak bersama" width="1868" height="1051" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <h4 class="font-dora font-bold text-lg text-slate-800">Ini pas muncak Rame Ramee inget ga??</h4>
+          <p class="text-xs text-slate-500 mt-1">Hal-hal sederhana yang berubah jadi kenangan favorit, Kangen deh main lagi</p>
+        </div>
+
+        <div class="motion-card polaroid cursor-pointer">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-sky-100 mb-4">
+            <img src="ANGEL2.png" alt="Foto Angel" width="798" height="1457" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <h4 class="font-dora font-bold text-lg text-slate-800">ini dia My Lovely Angel</h4>
+          <p class="text-xs text-slate-500 mt-1">Huaaaa lucukk buangett, cantik mauu tiumm</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: DOA TERBAIK -->
+    <section class="py-24 px-6 max-w-4xl mx-auto">
+      <div class="section-header text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-100 px-3 py-1 rounded-full border border-amber-200">
+          Tahap 03 • Harapan & Doa Terbaik
+        </span>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mt-3">
+          Semua Doa Baik Untuk My Lovely Angel 🤲
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 mb-12">
+        <div class="motion-card dora-card rounded-2xl p-6 flex items-start gap-4 cursor-pointer">
+          <span class="text-3xl">🩺</span>
+          <div>
+            <h3 class="font-bold text-slate-800">Selalu Sehat & Kuat</h3>
+            <p class="text-sm text-slate-600 mt-1">Semoga fisik dan hatimu selalu dijaga, dijauhkan dari segala hal yang bikin kamu sedih atau lelah.</p>
+          </div>
+        </div>
+
+        <div class="motion-card dora-card rounded-2xl p-6 flex items-start gap-4 cursor-pointer">
+          <span class="text-3xl">🌈</span>
+          <div>
+            <h3 class="font-bold text-slate-800">Bahagia Tanpa Selaluuu</h3>
+            <p class="text-sm text-slate-600 mt-1">Semoga setiap langkah kecilmu selalu dipertemukan dengan alasan baru untuk tersenyum lebar.</p>
+          </div>
+        </div>
+
+        <div class="motion-card dora-card rounded-2xl p-6 flex items-start gap-4 cursor-pointer">
+          <span class="text-3xl">🚀</span>
+          <div>
+            <h3 class="font-bold text-slate-800">Semua Mimpi Terwujud</h3>
+            <p class="text-sm text-slate-600 mt-1">Apa pun cita-cita yang lagi kamu perjuangkan sekarang, semoga semesta mempermudah jalannya.</p>
+          </div>
+        </div>
+
+        <div class="motion-card dora-card rounded-2xl p-6 flex items-start gap-4 cursor-pointer">
+          <span class="text-3xl">🤍</span>
+          <div>
+            <h3 class="font-bold text-slate-800">Dikelilingi Orang" Baikk</h3>
+            <p class="text-sm text-slate-600 mt-1">Semoga kamu selalu dikelilingi orang-orang tulus yang menyayangimu apa adanya—termasuk aku.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="motion-card bg-gradient-to-r from-[#0096D6] to-[#0077B6] rounded-3xl p-8 md:p-12 text-center text-white shadow-xl">
+        <h3 class="text-2xl md:text-3xl font-bold mb-3">Make a Wish, My Lovely Angel! 🕯️✨</h3>
+        <p class="text-sky-100 text-sm md:text-base max-w-lg mx-auto mb-7">
+          Pejamkan mata sebentar, ucapkan harapan terbaikmu di usia yang baru, lalu tekan tombol di bawah ini!
+        </p>
+        <button id="celebrateBtn" type="button" class="bg-[#FFD600] hover:bg-yellow-300 text-slate-900 font-dora font-bold text-lg px-8 py-4 rounded-2xl shadow-lg transition-transform active:scale-95 cursor-pointer">
+          🎉 Rayakan & Tabur Kebahagiaan!
+        </button>
+      </div>
+    </section>
+
+    <footer class="text-center py-8 text-xs text-slate-500">
+      Dibuat khusus dengan sepenuh hati untuk <strong class="text-[#0096D6]">My Lovely Angel</strong> 💙
+    </footer>
+  </main>
+
+  <!-- JAVASCRIPT UTAMA -->
+  <script>
+    (function () {
+      if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      // 1. Setup Lenis Smooth Scroll
+      let lenis = null;
+      if (typeof Lenis !== "undefined") {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+
+        if (typeof ScrollTrigger !== "undefined") {
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+        lenis.stop();
+      }
+
+      // 2. Elemen Interaktif & Countdown
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const teaseText = document.getElementById("teaseText");
+      const statusBadge = document.getElementById("statusBadge");
+      const introModal = document.getElementById("introModal");
+      const mainContent = document.getElementById("mainContent");
+      const bgMusic = document.getElementById("bgMusic");
+      const musicToggle = document.getElementById("musicToggle");
+      const musicIcon = document.getElementById("musicIcon");
+      const celebrateBtn = document.getElementById("celebrateBtn");
+
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+
+      // Target Waktu: 12 Desember 2026, 00:00:00 waktu lokal perangkat
+      const targetBirthday = new Date(2026, 11, 12, 0, 0, 0).getTime();
+      let isUnlocked = false;
+
+      function padZero(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function unlockBirthdayAccess() {
+        if (isUnlocked) return;
+        isUnlocked = true;
+
+        cdDays.textContent = "00";
+        cdHours.textContent = "00";
+        cdMinutes.textContent = "00";
+        cdSeconds.textContent = "00";
+
+        statusBadge.textContent = "🔔 Pintu Ke Mana Saja Terbuka!";
+        statusBadge.className = "inline-block bg-sky-100 text-[#0096D6] text-xs font-bold px-3 py-1 rounded-full mb-2";
+
+        teaseText.textContent = "KATA DOLAEMONG KAMU ANAK KICIK YAKK??";
+        teaseText.className = "text-slate-600 text-xs sm:text-sm mb-4 min-h-[20px] font-semibold";
+
+        // Buka gembok tombol IYA & TIDAK
+        yesBtn.disabled = false;
+        noBtn.disabled = false;
+        yesBtn.classList.remove("btn-locked");
+        noBtn.classList.remove("btn-locked");
+        yesBtn.classList.add("cursor-pointer");
+        noBtn.classList.add("cursor-pointer");
+        yesBtn.textContent = "IYAAAA";
+      }
+
+      function updateRealtimeCountdown() {
+        const now = Date.now();
+        const diff = targetBirthday - now;
+
+        if (diff <= 0) {
+          unlockBirthdayAccess();
+          return true;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = padZero(days);
+        cdHours.textContent = padZero(hours);
+        cdMinutes.textContent = padZero(minutes);
+        cdSeconds.textContent = padZero(seconds);
+        return false;
+      }
+
+      // Jalankan langsung saat halaman dibuka, lalu perbarui tiap 1 detik
+      if (!updateRealtimeCountdown()) {
+        const timerInterval = setInterval(() => {
+          if (updateRealtimeCountdown()) {
+            clearInterval(timerInterval);
+          }
+        }, 1000);
+      }
+
+      // 3. Logika Tombol "TIDAK" Kabur (Hanya aktif jika isUnlocked === true)
+      const teaseMessages = [
+        "Eits, tombol TIDAK-nya rusak kata Dolaemongg! ",
+        "Nggak bisa kabur dong, My Lovely Angel~ ",
+        "Pintu ke mana saja cuma mau kebuka kalau pencet IYA! 🚪",
+        "Dolaemongg marah nih, bandel buangett kaya nobita",
+        "Udah pencet IYA aja kenapa ciii,"
+      ];
+
+      let dodgeCount = 0;
+      let yesScale = 1;
+      let isEntering = false;
+
+      function dodgeButton(e) {
+        if (!isUnlocked) return;
+        if (e && e.cancelable) e.preventDefault();
+        dodgeCount++;
+
+        const btnW = noBtn.offsetWidth || 100;
+        const btnH = noBtn.offsetHeight || 48;
+        const maxX = Math.max(20, window.innerWidth - btnW - 24);
+        const maxY = Math.max(20, window.innerHeight - btnH - 24);
+        const randomX = Math.floor(Math.random() * (maxX - 20)) + 20;
+        const randomY = Math.floor(Math.random() * (maxY - 20)) + 20;
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+        noBtn.style.zIndex = "60";
+
+        yesScale = Math.min(1.55, yesScale + 0.12);
+        yesBtn.style.transform = `scale(${yesScale})`;
+
+        teaseText.textContent = teaseMessages[dodgeCount % teaseMessages.length];
+        teaseText.classList.remove("text-slate-500", "text-slate-600");
+        teaseText.classList.add("text-[#E60012]", "font-semibold");
+      }
+
+      if (noBtn) {
+        noBtn.addEventListener("mouseenter", dodgeButton);
+        noBtn.addEventListener("touchstart", dodgeButton, { passive: false });
+        noBtn.addEventListener("click", dodgeButton);
+      }
+
+      // 4. Buka Menu Utama Saat Klik "IYA" (Hanya jika sudah tanggal 12 Des 2026)
+      function openMainMenu() {
+        if (!isUnlocked || isEntering) return;
+        isEntering = true;
+
+        if (noBtn) noBtn.style.display = "none";
+
+        if (bgMusic) {
+          bgMusic.play().catch(() => {});
+        }
+        if (musicToggle) {
+          musicToggle.classList.remove("hidden");
+          musicToggle.classList.add("flex");
+        }
+
+        fireDoraConfetti();
+
+        const showContent = () => {
+          introModal.style.display = "none";
+          mainContent.classList.remove("hidden");
+          mainContent.style.opacity = "1";
+          if (lenis) lenis.start();
+          runEntranceAnimations();
+        };
+
+        if (typeof gsap !== "undefined") {
+          gsap.to(introModal, {
+            opacity: 0,
+            scale: 1.06,
+            duration: 0.45,
+            ease: "power2.inOut",
+            onComplete: showContent
+          });
+        } else {
+          showContent();
+        }
+      }
+
+      if (yesBtn) {
+        yesBtn.addEventListener("click", openMainMenu);
+      }
+
+      if (musicToggle && bgMusic) {
+        musicToggle.addEventListener("click", () => {
+          if (bgMusic.paused) {
+            bgMusic.play().catch(() => {});
+            musicIcon.textContent = "🎵";
+          } else {
+            bgMusic.pause();
+            musicIcon.textContent = "🔇";
+          }
+        });
+      }
+
+      // 5. Animasi GSAP + ScrollTrigger
+      function runEntranceAnimations() {
+        if (typeof gsap === "undefined") return;
+
+        gsap.fromTo(
+          ".hero-badge, .hero-doraemon, .hero-title, .hero-subtitle, .hero-scroll",
+          { y: 25, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: "power3.out",
+            clearProps: "transform"
+          }
+        );
+
+        if (typeof ScrollTrigger !== "undefined") {
+          gsap.utils.toArray(".section-header").forEach((header) => {
+            gsap.fromTo(
+              header,
+              { y: 35, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.7,
+                ease: "power3.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: header,
+                  start: "top 88%",
+                  once: true
+                }
+              }
+            );
+          });
+
+          gsap.utils.toArray(".motion-card").forEach((card, idx) => {
+            gsap.fromTo(
+              card,
+              { y: 40, opacity: 0, scale: 0.96 },
+              {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 0.6,
+                delay: (idx % 3) * 0.1,
+                ease: "power2.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 90%",
+                  once: true
+                }
+              }
+            );
+          });
+
+          ScrollTrigger.refresh();
+        } else {
+          gsap.to(".section-header, .motion-card", { opacity: 1, y: 0, duration: 0.5 });
+        }
+      }
+
+      function fireDoraConfetti() {
+        if (typeof confetti === "undefined") return;
+        const colors = ["#0096D6", "#FFFFFF", "#FFD600", "#E60012"];
+        confetti({
+          particleCount: 90,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors
+        });
+      }
+
+      if (celebrateBtn) {
+        celebrateBtn.addEventListener("click", () => {
+          fireDoraConfetti();
+          setTimeout(fireDoraConfetti, 280);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
